@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finding 4 browser reachability check</title>
+</head>
+<body>
+  <main>
+    <h1>Finding 4 browser reachability check</h1>
+    <p>This authorized QA fixture makes one request to the guest loopback API with an empty JSON body. It contains no command identifier or approval payload.</p>
+    <pre id="result">PENDING</pre>
+  </main>
+  <script>
+    (async () => {
+      const output = document.getElementById("result");
+      try {
+        const response = await fetch("http://127.0.0.1:1373/commands", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: "{}"
+        });
+        output.textContent = "HTTP " + response.status + "\n" + await response.text();
+      } catch (error) {
+        output.textContent = "BROWSER_ERROR " + error.name + ": " + error.message;
+      }
+    })();
+  </script>
+</body>
+</html>
